@@ -17,6 +17,7 @@ def _resolve_paths(config: dict[str, Any]) -> dict[str, Any]:
         ("model", "path"),
         ("tracking", "model_path"),
         ("anpr", "plate_detector_path"),
+        ("anpr", "ocr_model"),
         ("app", "save_dir"),
         ("app", "database_path"),
         ("database", "path"),

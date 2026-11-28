@@ -39,6 +39,14 @@ def compute_config_hash(cfg: dict[str, Any], ocr_backend: str) -> str:
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:12]
 
 
+def vn_rec_cache_config(config: dict[str, Any], artifact: Path) -> dict[str, Any]:
+    return {
+        **config,
+        "ocr_model_sha256": hashlib.sha256((artifact / "recognizer.pt").read_bytes()).hexdigest(),
+        "ocr_metadata_sha256": hashlib.sha256((artifact / "recognizer.json").read_bytes()).hexdigest(),
+    }
+
+
 def _render_synthetic_vn_plate(text: str, layout: str) -> np.ndarray:
     """Render a crisp synthetic 1-line or 2-line white plate for controlled noise/glare tests."""
     if layout == "two_line":
@@ -252,15 +260,25 @@ def build_cache(
 
     check_no_identity_leakage(raw_records)
 
-    paddle_ocr = None
+    recognize = None
     if backend == "paddleocr":
         try:
             paddle_ocr = _init_real_paddle_ocr()
+
+            def recognize(image):
+                return _run_paddle_on_image(paddle_ocr, image)
         except ImportError:
             if source == "synthetic-smoke":
                 backend = "synthetic-sim"
             else:
                 raise RuntimeError("paddleocr is not installed; install it or pass --ocr-backend cached/synthetic-sim.")
+
+    if backend == "vn_plate_rec":
+        from app.core.vn_plate_rec import VNPlateRecognizer
+
+        artifact = Path(config.get("ocr_model", "models/vn_plate_rec"))
+        recognize = VNPlateRecognizer(artifact, device=config.get("ocr_device", "cpu"))
+        config = vn_rec_cache_config(config, artifact)
 
     cfg_hash = compute_config_hash(config, backend)
     rows: list[dict[str, Any]] = []
@@ -285,9 +303,9 @@ def build_cache(
                     continue
                 payload = prepare_ocr_payload(img, layout=layout_hint if layout_hint in ("one_line", "two_line") else None)
                 q_whole, _ = score_plate_crop(img, float(rec.get("detector_conf", 0.9)))
-                if backend == "paddleocr" and paddle_ocr is not None:
+                if recognize is not None:
                     t0 = time.perf_counter()
-                    raw_txt, ocr_conf = _run_paddle_on_image(paddle_ocr, payload["ocr_image"])
+                    raw_txt, ocr_conf = recognize(payload["ocr_image"])
                     lat_ms = (time.perf_counter() - t0) * 1000.0
                 else:
                     raw_txt, ocr_conf = _simulate_ocr_from_row_quality(gt_text, payload["layout"], payload["row_quality"], rng)
@@ -317,9 +335,9 @@ def build_cache(
                 degraded = apply_burst_degradation(base_img, cond, rng, frame_idx=b_idx)
                 payload = prepare_ocr_payload(degraded, layout=layout_hint if layout_hint in ("one_line", "two_line") else None)
                 q_whole, _ = score_plate_crop(degraded, 0.92)
-                if backend == "paddleocr" and paddle_ocr is not None:
+                if recognize is not None:
                     t0 = time.perf_counter()
-                    raw_txt, ocr_conf = _run_paddle_on_image(paddle_ocr, payload["ocr_image"])
+                    raw_txt, ocr_conf = recognize(payload["ocr_image"])
                     lat_ms = (time.perf_counter() - t0) * 1000.0
                 else:
                     raw_txt, ocr_conf = _simulate_ocr_from_row_quality(gt_text, payload["layout"], payload["row_quality"], rng)
@@ -402,7 +420,7 @@ def main() -> None:
     parser.add_argument("--manifest", default=None, help="Path to split manifest JSONL/CSV")
     parser.add_argument("--config", default="configs/traffic/row_gate_v2.yaml")
     parser.add_argument("--out", required=True, help="Output parquet path")
-    parser.add_argument("--ocr-backend", default=None, help="Override ocr_backend (paddleocr|synthetic-sim|cached)")
+    parser.add_argument("--ocr-backend", default=None, help="Override ocr_backend (paddleocr|vn_plate_rec|synthetic-sim|cached)")
     args = parser.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8")) or {}

@@ -96,6 +96,13 @@ class PlateRecognizer:
             pass
         elif self.backend == "paddleocr":
             self._init_paddleocr()
+        elif self.backend == "vn_plate_rec":
+            from app.core.vn_plate_rec import DEFAULT_RECOGNIZER_PATH, VNPlateRecognizer
+
+            self._ocr_callable = VNPlateRecognizer(
+                anpr_cfg.get("ocr_model", DEFAULT_RECOGNIZER_PATH),
+                device=anpr_cfg.get("ocr_device", "cpu"),
+            )
         elif self.backend == "crnn":
             raise NotImplementedError(
                 "crnn backend not trained yet — deferred beyond V1 until VN plate dataset is benchmarked."
