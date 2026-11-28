@@ -1,0 +1,163 @@
+{
+  "schema_version": "wreg_v2_1.0",
+  "cache_hash": "d8a77e561d1e3d8d",
+  "fit_split": "fit",
+  "threshold_split": "calibration",
+  "risk_target": 0.05,
+  "max_budget_k": 1,
+  "status": "ok",
+  "variants": {
+    "wreg": {
+      "status": "ok",
+      "feature_names": [
+        "min_row_agreement",
+        "min_row_support",
+        "row_support_gap",
+        "fusion_margin",
+        "grammar_edits",
+        "row_split_missing_flag",
+        "alignment_ambiguous_flag",
+        "layout_two_line_flag"
+      ],
+      "scaler_mean": [
+        0.9999959453039154,
+        0.5323819636186259,
+        0.15421768790131163,
+        0.6871578288753248,
+        0.0,
+        0.08916001877053027,
+        0.0,
+        0.8010323791647114
+      ],
+      "scaler_scale": [
+        2.725227514146369e-05,
+        0.20033217740820355,
+        0.2018781858813049,
+        0.4245134931360849,
+        1.0,
+        0.2849745775036228,
+        1.0,
+        0.3992236299299594
+      ],
+      "coef": [
+        7.242828062257885,
+        2.3885917044774563,
+        1.1047645120844674,
+        -0.009672561993243846,
+        0.0,
+        -0.6608927294378946,
+        0.0,
+        0.5732248254661365
+      ],
+      "intercept": -0.022017534377606302,
+      "threshold": 0.9481410377256719,
+      "calibration_metrics": {
+        "accepted_count": 83,
+        "correct_count": 79,
+        "error_count": 4,
+        "calibration_risk": 0.048193,
+        "calibration_recall": 0.058432
+      }
+    },
+    "global": {
+      "status": "ok",
+      "feature_names": [
+        "global_agreement",
+        "global_support",
+        "fusion_margin",
+        "grammar_edits",
+        "row_split_missing_flag",
+        "alignment_ambiguous_flag",
+        "layout_two_line_flag"
+      ],
+      "scaler_mean": [
+        0.9999979448180822,
+        0.6154229661080461,
+        0.6871578288753248,
+        0.0,
+        0.08916001877053027,
+        0.0,
+        0.8010323791647114
+      ],
+      "scaler_scale": [
+        9.371806550350176e-07,
+        0.10000214900133712,
+        0.4245134931360849,
+        1.0,
+        0.2849745775036228,
+        1.0,
+        0.3992236299299594
+      ],
+      "coef": [
+        9.558839190507497,
+        -1.856265361402641,
+        -0.0318013180615816,
+        0.0,
+        -0.3334516668288288,
+        0.0,
+        -0.3050183358196114
+      ],
+      "intercept": -2.3555602688503123,
+      "threshold": 0.8796028128114354,
+      "calibration_metrics": {
+        "accepted_count": 469,
+        "correct_count": 446,
+        "error_count": 23,
+        "calibration_risk": 0.049041,
+        "calibration_recall": 0.329882
+      }
+    },
+    "wreg_no_row": {
+      "status": "ok",
+      "feature_names": [
+        "global_agreement",
+        "global_support",
+        "zero_row_gap",
+        "fusion_margin",
+        "grammar_edits",
+        "row_split_missing_flag",
+        "alignment_ambiguous_flag",
+        "layout_two_line_flag"
+      ],
+      "scaler_mean": [
+        0.9999979448180822,
+        0.6154229661080461,
+        0.0,
+        0.6871578288753248,
+        0.0,
+        0.08916001877053027,
+        0.0,
+        0.8010323791647114
+      ],
+      "scaler_scale": [
+        9.371806550350176e-07,
+        0.10000214900133712,
+        1.0,
+        0.4245134931360849,
+        1.0,
+        0.2849745775036228,
+        1.0,
+        0.3992236299299594
+      ],
+      "coef": [
+        9.558839190507499,
+        -1.8562653614026414,
+        0.0,
+        -0.03180131806158177,
+        0.0,
+        -0.3334516668288286,
+        0.0,
+        -0.3050183358196116
+      ],
+      "intercept": -2.3555602688503128,
+      "threshold": 0.8796028128114356,
+      "calibration_metrics": {
+        "accepted_count": 469,
+        "correct_count": 446,
+        "error_count": 23,
+        "calibration_risk": 0.049041,
+        "calibration_recall": 0.329882
+      }
+    }
+  }
+}

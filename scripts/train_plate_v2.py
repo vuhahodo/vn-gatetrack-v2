@@ -12,6 +12,7 @@ def main() -> None:
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--weights", default="yolo11s.pt")
     parser.add_argument("--epochs", type=int, default=30)
+    parser.add_argument("--patience", type=int, default=8)
     parser.add_argument("--batch", type=int, choices=(8, 16), default=8)
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--freeze", type=int, default=0, help="Number of initial layers to freeze")
@@ -43,7 +44,7 @@ def main() -> None:
         detector = YOLO(args.weights)
         detector.train(
             trainer=PlateTrainer,
-            data=str(args.data.resolve()), imgsz=960, batch=args.batch, epochs=args.epochs,
+            data=str(args.data.resolve()), imgsz=960, batch=args.batch, epochs=args.epochs, patience=args.patience,
             amp=True, device=0, workers=args.workers, project=str(args.project.resolve()),
             name="yolo11s", fliplr=0.0, seed=42, freeze=args.freeze,
         )

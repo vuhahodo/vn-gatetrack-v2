@@ -28,6 +28,7 @@ def main():
     parser.add_argument("--topkek-dir", type=Path, required=True)
     parser.add_argument("--model", type=Path, default=Path("models/vn_plate_rec"))
     parser.add_argument("--output", type=Path, default=Path("runs/v4_eval"))
+    parser.add_argument("--version", type=int, choices=(4, 5), default=4)
     parser.add_argument("--v3", type=Path, default=Path("runs/kaggle_wreg_out_v3"))
     parser.add_argument("--detector-metrics", type=Path, help="Optional held-out detector metrics JSON")
     parser.add_argument("--device", default="cuda")
@@ -50,7 +51,7 @@ def main():
 
     all_comparisons = []
     report = [
-        "# Kết quả WREG V4",
+        f"# Kết quả WREG V{args.version}",
         "",
         "Benchmark sử dụng test tái tạo từ công thức Kaggle V3, seed 42. "
         "Số mẫu theo split, layout và điều kiện được đối chiếu với thống kê V3. "
@@ -69,6 +70,8 @@ def main():
     if training_metrics.is_file():
         trained = json.loads(training_metrics.read_text())
         best = max(trained["epochs"], key=lambda row: row["val_accuracy"])
+        architecture = trained.get("architecture", "PARSeq-Tiny")
+        report.append(f"- OCR {architecture} dùng {trained['train_count']:,} ảnh train.")
         report.append(f"- OCR đạt {best['val_accuracy']:.2%} exact match validation tại epoch "
                       f"{best['epoch']}/{len(trained['epochs'])} trên {trained['val_count']:,} ảnh.")
     total_tracks = 0
@@ -128,7 +131,7 @@ def main():
         )
         for case, target, max_k, budgets in cases:
             label = f"{track}_{case}"
-            gate_name = "row_gate_v4.json" if label == "burst_r05" else f"row_gate_{label}.json"
+            gate_name = f"row_gate_v{args.version}.json" if label == "burst_r05" else f"row_gate_{label}.json"
             gate = out / gate_name
             artifact = fit_gate_from_cache(
                 cache_path=cache, risk_target=target, min_calibration_samples=20,
@@ -143,9 +146,19 @@ def main():
             v3 = pd.read_csv(args.v3 / f"ablation_{v3_name}.csv")
             fields = ["budget_k", "variant", "n_items", "exact_pass_recall", "selective_risk", "aurc", "coverage"]
             comparison = v3.loc[v3.budget_k.isin(budgets), fields].merge(
-                stats[fields], on=["budget_k", "variant"], suffixes=("_v3", "_v4"), validate="one_to_one",
+                stats[fields], on=["budget_k", "variant"], suffixes=("_v3", f"_v{args.version}"), validate="one_to_one",
             )
             comparison.insert(0, "configuration", label)
+            if args.version == 5:
+                v4_path = Path("runs/v4_eval/ablation_v4_vs_v3.csv")
+                if v4_path.is_file():
+                    v4 = pd.read_csv(v4_path)
+                    keys = ["budget_k", "variant"]
+                    selected = keys + [f"{field}_v4" for field in fields if field not in keys]
+                    comparison = comparison.merge(
+                        v4.loc[v4["configuration"] == label, selected],
+                        on=keys, validate="one_to_one",
+                    )
             all_comparisons.append(comparison)
             for result in evaluated["results"]:
                 if result["variant"] == "wreg":
@@ -167,8 +180,8 @@ def main():
                               "Kết quả V3 tương ứng là 31,6% recall và 14,1% risk.")
     if total_tracks < 2000:
         raise ValueError("The benchmark requires at least 2,000 tracks")
-    pd.concat(all_comparisons, ignore_index=True).to_csv(out / "ablation_v4_vs_v3.csv", index=False)
-    (out / "FINAL_REPORT_V4.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+    pd.concat(all_comparisons, ignore_index=True).to_csv(out / ("ablation_v5.csv" if args.version == 5 else "ablation_v4_vs_v3.csv"), index=False)
+    (out / f"FINAL_REPORT_V{args.version}.md").write_text("\n".join(report) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
