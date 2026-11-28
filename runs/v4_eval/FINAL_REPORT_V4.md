@@ -1,3 +1,9 @@
+---
+permalink: computervision-workplace-safety/runs/v4-eval/final-report-v4
+title: FINAL_REPORT_V4
+type: note
+---
+
 # Kết quả WREG V4
 
 Benchmark sử dụng test tái tạo từ công thức Kaggle V3, seed 42. Số mẫu theo split, layout và điều kiện được đối chiếu với thống kê V3. Thiếu manifest gốc để xác thực từng ID độc lập. Các dòng V3 và thứ tự của chúng được giữ nguyên để bảo toàn chuỗi ngẫu nhiên của burst. Chỉ bổ sung dữ liệu calibration và fit từ tập đầy đủ.
