@@ -18,6 +18,7 @@ from app.core.plate_geometry import (
     prepare_ocr_payload,
     split_two_line_with_reliability,
 )
+from app.core.vn_plate_rec import DEFAULT_RECOGNIZER_PATH, VNPlateRecognizer
 
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "assets" / "demo_plates" / "manifest.json"
@@ -28,13 +29,17 @@ app = FastAPI(title="VN GateTrack V2 Web Demo", version="2.0.0")
 _MODELS: dict[str, Any] = {}
 
 
-def _get_models() -> tuple[Any, Any]:
+def _get_models() -> tuple[Any, Any, VNPlateRecognizer]:
     if "vehicle" not in _MODELS:
         from ultralytics import YOLO
 
+        plate_weights = ROOT / "models" / "plate_best_v2.pt"
+        if not plate_weights.exists():
+            plate_weights = ROOT / "models" / "plate_best.pt"
         _MODELS["vehicle"] = YOLO(str(ROOT / "models" / "yolo11n.pt"))
-        _MODELS["plate"] = YOLO(str(ROOT / "models" / "plate_best.pt"))
-    return _MODELS["vehicle"], _MODELS["plate"]
+        _MODELS["plate"] = YOLO(str(plate_weights))
+        _MODELS["ocr"] = VNPlateRecognizer(DEFAULT_RECOGNIZER_PATH, device="cpu")
+    return _MODELS["vehicle"], _MODELS["plate"], _MODELS["ocr"]
 
 
 def _encode_png_b64(img_bgr: np.ndarray) -> str:
@@ -97,10 +102,10 @@ def index() -> str:
 
   <div class="container">
     <div class="grid-metrics">
-      <div class="metric"><div class="val">71.7% @ 0.0% risk</div><div class="lbl">PHM Natural Test Recall (WREG V3)</div></div>
-      <div class="metric"><div class="val">+5.4 ~ +6.5 pp</div><div class="lbl">Two-Line Burst Recall Gain (V3 vs V2)</div></div>
-      <div class="metric"><div class="val">0% ~ 8%</div><div class="lbl">Both-Glare False Emissions (down from 15-20%)</div></div>
-      <div class="metric"><div class="val">10 / 10 PASS</div><div class="lbl">Curated Real VN Plate Test Crops</div></div>
+      <div class="metric"><div class="val">93.54% mAP50</div><div class="lbl">YOLO11s Plate Detector V2 (RTX 4060)</div></div>
+      <div class="metric"><div class="val">67.67% Exact</div><div class="lbl">PARSeq-Tiny VN OCR (0 errors 0&harr;D)</div></div>
+      <div class="metric"><div class="val">34.53% @ 3.75%</div><div class="lbl">WREG V4 Burst K=5 (up from 19.28% V3)</div></div>
+      <div class="metric"><div class="val">71.7% @ 0.0%</div><div class="lbl">PHM Natural Test (WREG V3)</div></div>
     </div>
 
     <div class="card">
@@ -185,7 +190,7 @@ def index() -> str:
       }
       let strips = d.plates.map((p, i) => `
         <div class="img-box">
-          <div style="margin-bottom:6px;color:#22c55e;font-size:0.85rem">Plate #${i+1} (conf=${p.conf})</div>
+          <div style="margin-bottom:6px;color:#22c55e;font-size:0.9rem;font-weight:700">Plate #${i+1}: ${p.ocr_text || '(empty)'} (det=${p.conf}, ocr=${p.ocr_conf})</div>
           <img src="${p.crop_image}" style="margin-bottom:8px"/><br/>
           <img src="${p.strip_image}" />
         </div>
@@ -266,7 +271,7 @@ async def detect_image(file: UploadFile = File(...)) -> dict[str, Any]:
     if img is None:
         raise HTTPException(status_code=400, detail="Invalid image file")
 
-    v_model, p_model = _get_models()
+    v_model, p_model, ocr_model = _get_models()
     vr = v_model.predict(img, classes=[2, 3, 5, 7], conf=0.35, verbose=False)[0]
     pr = p_model.predict(img, conf=0.25, verbose=False)[0]
 
@@ -283,15 +288,19 @@ async def detect_image(file: UploadFile = File(...)) -> dict[str, Any]:
         x1, y1 = max(0, x1), max(0, y1)
         x2, y2 = min(w, x2), min(h, y2)
         conf = float(box.conf[0])
-        cv2.rectangle(vis, (x1, y1), (x2, y2), (34, 197, 94), 2)
-        cv2.putText(vis, f"Plate {conf:.2f}", (x1, max(18, y1 - 6)), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (34, 197, 94), 2)
         crop = img[y1:y2, x1:x2]
         if crop.size == 0:
             continue
         payload = prepare_ocr_payload(crop)["ocr_image"]
+        ocr_text, ocr_conf = ocr_model(payload)
+        label = f"{ocr_text} ({conf:.2f})" if ocr_text else f"Plate {conf:.2f}"
+        cv2.rectangle(vis, (x1, y1), (x2, y2), (34, 197, 94), 2)
+        cv2.putText(vis, label, (x1, max(18, y1 - 6)), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (34, 197, 94), 2)
         plates_out.append(
             {
                 "conf": round(conf, 3),
+                "ocr_text": ocr_text,
+                "ocr_conf": round(float(ocr_conf), 3),
                 "crop_image": _encode_png_b64(crop),
                 "strip_image": _encode_png_b64(payload),
             }
