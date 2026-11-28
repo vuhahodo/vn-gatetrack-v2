@@ -1,0 +1,5 @@
+budget_k,variant,status,n_items,n_verifiable_gt,accepted_verifiable,correct_accepted,wrong_accepted,selective_risk,operating_point_violated,exact_pass_recall,coverage,aurc,aurc_domain,unreadable_total,unreadable_false_emission_count,unreadable_false_emission_rate,unverifiable_outputs,max_n_crops_encoded,mean_n_crops_encoded,mean_n_recognizer_forwards,mean_ocr_latency_ms
+1,v1,evaluated,300,300,137,117,20,0.145985,True,0.39,0.456667,0.100813,"[0.003333, 0.543333]",0,0,NA,0,1,1.0,1.0,387.8692
+1,global,evaluated,300,300,123,110,13,0.105691,True,0.366667,0.41,0.037369,"[0.003333, 0.466667]",0,0,NA,0,1,1.0,1.0,387.8692
+1,wreg,evaluated,300,300,125,114,11,0.088,True,0.38,0.416667,0.035943,"[0.003333, 0.466667]",0,0,NA,0,1,1.0,1.0,387.8692
+1,wreg_no_row,evaluated,300,300,123,110,13,0.105691,True,0.366667,0.41,0.037369,"[0.003333, 0.466667]",0,0,NA,0,1,1.0,1.0,387.8692

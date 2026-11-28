@@ -1,0 +1,70 @@
+# Vietnamese Civil License Plate Template Specification (V1)
+# Source reference: Circular 79/2024/TT-BCA (effective 2025-01-01) / bocongan.gov.vn
+# Scope: V1 deliberately covers standard 5-digit civil car & motorbike plates only.
+# Out-of-scope plates (4-digit legacy, diplomatic NG/QT/NN, military/police) MUST
+# return raw_consensus + plate_status="unsupported_format" instead of forcing a fit.
+
+version: "1.0.0"
+source: "Circular 79/2024/TT-BCA / bocongan.gov.vn"
+scope: "civil_5digit_v1"
+
+province_code:
+  min: 11
+  max: 99
+
+# Letters allowed in VN civil serial positions (excluding I, O, Q, W)
+allowed_serial_letters: "ABCDEFGHKLMNPRSTUVXYZ"
+
+# Slot-aware OCR confusion substitutions (only applied when candidate slot permits target char)
+confusion_pairs:
+  digit_slot:
+    O: ["0"]
+    Q: ["0"]
+    D: ["0"]
+    I: ["1"]
+    L: ["1"]
+    Z: ["2"]
+    S: ["5"]
+    G: ["6"]
+    T: ["7"]
+    B: ["8"]
+  letter_slot:
+    "0": ["D"]
+    "1": ["L", "T"]
+    "2": ["Z"]
+    "4": ["A"]
+    "5": ["S"]
+    "6": ["G"]
+    "8": ["B"]
+  alnum_slot:
+    O: ["0"]
+    Q: ["0"]
+    I: ["1"]
+    "0": ["D"]
+    "8": ["B"]
+    "5": ["S"]
+    "2": ["Z"]
+
+# Slot codes:
+#   D = digit [0-9]
+#   L = serial letter in allowed_serial_letters
+#   X = digit [0-9] OR serial letter
+templates:
+  - id: car_5digit
+    vehicle_types: ["car", "truck", "bus"]
+    pattern_slots: ["D", "D", "L", "D", "D", "D", "D", "D"]
+    example: "30A12345"
+  - id: moto_5digit_ld
+    vehicle_types: ["motorbike"]
+    pattern_slots: ["D", "D", "L", "D", "D", "D", "D", "D", "D"]
+    example: "29T112345"
+  - id: moto_5digit_ll
+    vehicle_types: ["motorbike"]
+    pattern_slots: ["D", "D", "L", "L", "D", "D", "D", "D", "D"]
+    example: "59AB12345"
+
+# Recognized out-of-scope patterns that should map to unsupported_format rather than confirmed
+unsupported_patterns:
+  - "^[0-9]{2}[A-Z]{1,2}[0-9]{4}$"     # Legacy 4-digit civil plate
+  - "^[0-9]{2}(NG|QT|NN)[0-9]{4,6}$"   # Diplomatic / foreign organization
+  - "^(80|00)[A-Z]{1,2}[0-9]{4,5}$"    # Special central prefix if out of civil V1

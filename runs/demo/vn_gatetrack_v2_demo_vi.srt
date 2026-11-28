@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:07,542
+Chào mừng đến với VN GateTrack V2: hệ thống nhận diện biển số xe Việt Nam có cổng kiểm chứng dòng yếu nhất (WREG).
+
+2
+00:00:07,542 --> 00:00:15,000
+Đầu tiên, ở góc camera gần, YOLO11n và PlateYOLO phát hiện đồng thời cả phương tiện lẫn biển số xe.
+
+3
+00:00:15,000 --> 00:00:25,333
+Tiếp theo, trên camera giao thông từ trên cao, hệ thống theo dõi xe, đo tốc độ Kalman và cảnh báo quá tốc độ, sai làn.
+
+4
+00:00:25,333 --> 00:00:35,875
+Với biển 2 dòng, module hình học tách dòng trên-dưới, ghép dải ảnh có viền đệm, rồi WREG kiểm chứng từng dòng trước khi xuất kết quả.
+
+5
+00:00:35,875 --> 00:00:42,958
+Biển 1 dòng cũng đi qua cùng cổng WREG đã hiệu chỉnh, xuất chính xác biển số với độ tin cậy vượt ngưỡng.
+
+6
+00:00:42,958 --> 00:00:53,500
+Trên Kaggle V3, WREG đạt 71.7% recall với 0.0% rủi ro chọn lọc trên tập thực tế PHM và giảm mạnh lỗi xuất nhầm khi lóa sáng.

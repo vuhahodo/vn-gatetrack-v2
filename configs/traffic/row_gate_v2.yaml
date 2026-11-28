@@ -1,0 +1,40 @@
+# VN GateTrack V2 Research Add-on — Weakest-Row Evidence Gate (WREG) Config
+
+experiment_name: "wreg_v2"
+budgets: [1, 3, 5]
+variants: ["v1", "global", "wreg", "wreg_no_row"]
+
+risk_target: 0.02
+max_ocr_calls: 5
+pre_window_s: 1.0
+post_window_s: 0.5
+seed: 42
+
+hard_reject_reasons:
+  - "ambiguous_owner"
+  - "unsupported_format"
+  - "no_plate_detected"
+  - "ocr_unavailable"
+  - "zero_evidence_weight"
+  - "empty_observations"
+
+v1_soft_thresholds:
+  lambda_grammar: 0.25
+  max_loss: 0.35
+  min_margin: 0.05
+  single_obs_min_weight: 0.45
+
+gate_fit:
+  c_reg: 1.0
+  min_calibration_samples: 20
+
+synthetic_burst:
+  burst_len: 5
+  conditions:
+    - "top_glare"
+    - "both_glare"
+    - "clean"
+    - "uniform_blur"
+
+templates_path: "configs/traffic/vn_plate_templates.yaml"
+ocr_backend: "paddleocr"

@@ -1,0 +1,19 @@
+{
+  "id": "dophucvuha/wreg-v2-vn-license-plate-benchmark",
+  "title": "WREG V2 VN License Plate Benchmark",
+  "code_file": "wreg_vnlp_benchmark.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "dophucvuha/vn-gatetrack-code",
+    "phmthanhlm/license-plates-vietnamese",
+    "topkek69/vietnamese-license-plate-ocr"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "hongnhungnguyenthi/train-vehicle-detector",
+  "title": "Train_Vehicle_Detector",
+  "code_file": "train_vehicle_detector.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu",
+    "yolo",
+    "object-detection"
+  ],
+  "dataset_sources": [
+    "mohammadsadeqasghari/bdd100k-5class-yolov5"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

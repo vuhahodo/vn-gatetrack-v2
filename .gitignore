@@ -1,0 +1,30 @@
+# Secrets & local env
+.env
+*kaggle*.json
+
+# Python & caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.serena/
+
+# Large / temp artifacts
+runs/kaggle_wreg_out/
+runs/kaggle_wreg_out_v2/
+runs/p1/
+runs/v2_smoke/
+runs/demo/_tmp_narration/
+runs/demo/*.mp4
+runs/kaggle_wreg_out_v3/*.parquet
+runs/kaggle_wreg_out_v3/*.jsonl
+runs/kaggle_wreg_out_v3/*.log
+runs/kaggle_wreg_out_v3/eval_*/
+runs/kaggle_wreg_out_v3/manifests/
+test_inputs/videos/vehicles_traffic.mp4
+kaggle_cv_log/
+kaggle_cv_output/
+kaggle_notebook/output/
+database/*.db
+outputs/
+ppe_merged_best.pt
+models/ppe_merged_best.pt

@@ -1,0 +1,23 @@
+{
+  "id": "hongnhungnguyenthi/train-plate-detector",
+  "title": "Train_Plate_Detector",
+  "code_file": "train_plate_detector.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu",
+    "yolo",
+    "anpr",
+    "license-plate"
+  ],
+  "dataset_sources": [
+    "topkek69/vietnamese-license-plates-detection"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

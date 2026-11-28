@@ -1,0 +1,643 @@
+{
+  "mode": "crop-track",
+  "split": "test",
+  "risk_target": 0.05,
+  "results": [
+    {
+      "budget_k": 1,
+      "variant": "v1",
+      "status": "evaluated",
+      "n_items": 300,
+      "n_verifiable_gt": 300,
+      "accepted_verifiable": 137,
+      "correct_accepted": 117,
+      "wrong_accepted": 20,
+      "selective_risk": 0.145985,
+      "operating_point_violated": true,
+      "exact_pass_recall": 0.39,
+      "coverage": 0.456667,
+      "aurc": 0.100813,
+      "aurc_domain": [
+        0.003333,
+        0.543333
+      ],
+      "unreadable_total": 0,
+      "unreadable_false_emission_count": 0,
+      "unreadable_false_emission_rate": "NA",
+      "unverifiable_outputs": 0,
+      "max_n_crops_encoded": 1,
+      "mean_n_crops_encoded": 1.0,
+      "mean_n_recognizer_forwards": 1.0,
+      "mean_ocr_latency_ms": 387.8692,
+      "by_layout": {
+        "one_line": {
+          "n_items": 97,
+          "n_verifiable_gt": 97,
+          "accepted_verifiable": 53,
+          "correct_accepted": 48,
+          "wrong_accepted": 5,
+          "selective_risk": 0.09434,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.494845,
+          "coverage": 0.546392,
+          "aurc": 0.043154,
+          "aurc_domain": [
+            0.010309,
+            0.57732
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 260.3943
+        },
+        "two_line": {
+          "n_items": 203,
+          "n_verifiable_gt": 203,
+          "accepted_verifiable": 84,
+          "correct_accepted": 69,
+          "wrong_accepted": 15,
+          "selective_risk": 0.178571,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.339901,
+          "coverage": 0.413793,
+          "aurc": 0.139202,
+          "aurc_domain": [
+            0.004926,
+            0.527094
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 448.7808
+        }
+      },
+      "by_condition": {
+        "natural_car": {
+          "n_items": 174,
+          "n_verifiable_gt": 174,
+          "accepted_verifiable": 74,
+          "correct_accepted": 57,
+          "wrong_accepted": 17,
+          "selective_risk": 0.22973,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.327586,
+          "coverage": 0.425287,
+          "aurc": 0.154824,
+          "aurc_domain": [
+            0.005747,
+            0.534483
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 364.9921
+        },
+        "natural_lowres": {
+          "n_items": 73,
+          "n_verifiable_gt": 73,
+          "accepted_verifiable": 25,
+          "correct_accepted": 22,
+          "wrong_accepted": 3,
+          "selective_risk": 0.12,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.30137,
+          "coverage": 0.342466,
+          "aurc": 0.206177,
+          "aurc_domain": [
+            0.013699,
+            0.424658
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 362.5463
+        },
+        "natural_phm": {
+          "n_items": 53,
+          "n_verifiable_gt": 53,
+          "accepted_verifiable": 38,
+          "correct_accepted": 38,
+          "wrong_accepted": 0,
+          "selective_risk": 0.0,
+          "operating_point_violated": false,
+          "exact_pass_recall": 0.716981,
+          "coverage": 0.716981,
+          "aurc": 0.037151,
+          "aurc_domain": [
+            0.018868,
+            0.735849
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 497.8538
+        }
+      }
+    },
+    {
+      "budget_k": 1,
+      "variant": "global",
+      "status": "evaluated",
+      "n_items": 300,
+      "n_verifiable_gt": 300,
+      "accepted_verifiable": 123,
+      "correct_accepted": 110,
+      "wrong_accepted": 13,
+      "selective_risk": 0.105691,
+      "operating_point_violated": true,
+      "exact_pass_recall": 0.366667,
+      "coverage": 0.41,
+      "aurc": 0.037369,
+      "aurc_domain": [
+        0.003333,
+        0.466667
+      ],
+      "unreadable_total": 0,
+      "unreadable_false_emission_count": 0,
+      "unreadable_false_emission_rate": "NA",
+      "unverifiable_outputs": 0,
+      "max_n_crops_encoded": 1,
+      "mean_n_crops_encoded": 1.0,
+      "mean_n_recognizer_forwards": 1.0,
+      "mean_ocr_latency_ms": 387.8692,
+      "by_layout": {
+        "one_line": {
+          "n_items": 97,
+          "n_verifiable_gt": 97,
+          "accepted_verifiable": 51,
+          "correct_accepted": 47,
+          "wrong_accepted": 4,
+          "selective_risk": 0.078431,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.484536,
+          "coverage": 0.525773,
+          "aurc": 0.012428,
+          "aurc_domain": [
+            0.010309,
+            0.556701
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 260.3943
+        },
+        "two_line": {
+          "n_items": 203,
+          "n_verifiable_gt": 203,
+          "accepted_verifiable": 72,
+          "correct_accepted": 63,
+          "wrong_accepted": 9,
+          "selective_risk": 0.125,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.310345,
+          "coverage": 0.35468,
+          "aurc": 0.058556,
+          "aurc_domain": [
+            0.004926,
+            0.423645
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 448.7808
+        }
+      },
+      "by_condition": {
+        "natural_car": {
+          "n_items": 174,
+          "n_verifiable_gt": 174,
+          "accepted_verifiable": 63,
+          "correct_accepted": 52,
+          "wrong_accepted": 11,
+          "selective_risk": 0.174603,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.298851,
+          "coverage": 0.362069,
+          "aurc": 0.0718,
+          "aurc_domain": [
+            0.005747,
+            0.431034
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 364.9921
+        },
+        "natural_lowres": {
+          "n_items": 73,
+          "n_verifiable_gt": 73,
+          "accepted_verifiable": 23,
+          "correct_accepted": 21,
+          "wrong_accepted": 2,
+          "selective_risk": 0.086957,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.287671,
+          "coverage": 0.315068,
+          "aurc": 0.032276,
+          "aurc_domain": [
+            0.013699,
+            0.356164
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 362.5463
+        },
+        "natural_phm": {
+          "n_items": 53,
+          "n_verifiable_gt": 53,
+          "accepted_verifiable": 37,
+          "correct_accepted": 37,
+          "wrong_accepted": 0,
+          "selective_risk": 0.0,
+          "operating_point_violated": false,
+          "exact_pass_recall": 0.698113,
+          "coverage": 0.698113,
+          "aurc": 0.001367,
+          "aurc_domain": [
+            0.018868,
+            0.735849
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 497.8538
+        }
+      }
+    },
+    {
+      "budget_k": 1,
+      "variant": "wreg",
+      "status": "evaluated",
+      "n_items": 300,
+      "n_verifiable_gt": 300,
+      "accepted_verifiable": 125,
+      "correct_accepted": 114,
+      "wrong_accepted": 11,
+      "selective_risk": 0.088,
+      "operating_point_violated": true,
+      "exact_pass_recall": 0.38,
+      "coverage": 0.416667,
+      "aurc": 0.035943,
+      "aurc_domain": [
+        0.003333,
+        0.466667
+      ],
+      "unreadable_total": 0,
+      "unreadable_false_emission_count": 0,
+      "unreadable_false_emission_rate": "NA",
+      "unverifiable_outputs": 0,
+      "max_n_crops_encoded": 1,
+      "mean_n_crops_encoded": 1.0,
+      "mean_n_recognizer_forwards": 1.0,
+      "mean_ocr_latency_ms": 387.8692,
+      "by_layout": {
+        "one_line": {
+          "n_items": 97,
+          "n_verifiable_gt": 97,
+          "accepted_verifiable": 52,
+          "correct_accepted": 48,
+          "wrong_accepted": 4,
+          "selective_risk": 0.076923,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.494845,
+          "coverage": 0.536082,
+          "aurc": 0.019394,
+          "aurc_domain": [
+            0.010309,
+            0.556701
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 260.3943
+        },
+        "two_line": {
+          "n_items": 203,
+          "n_verifiable_gt": 203,
+          "accepted_verifiable": 73,
+          "correct_accepted": 66,
+          "wrong_accepted": 7,
+          "selective_risk": 0.09589,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.325123,
+          "coverage": 0.359606,
+          "aurc": 0.048617,
+          "aurc_domain": [
+            0.004926,
+            0.423645
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 448.7808
+        }
+      },
+      "by_condition": {
+        "natural_car": {
+          "n_items": 174,
+          "n_verifiable_gt": 174,
+          "accepted_verifiable": 64,
+          "correct_accepted": 55,
+          "wrong_accepted": 9,
+          "selective_risk": 0.140625,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.316092,
+          "coverage": 0.367816,
+          "aurc": 0.06716,
+          "aurc_domain": [
+            0.005747,
+            0.431034
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 364.9921
+        },
+        "natural_lowres": {
+          "n_items": 73,
+          "n_verifiable_gt": 73,
+          "accepted_verifiable": 23,
+          "correct_accepted": 21,
+          "wrong_accepted": 2,
+          "selective_risk": 0.086957,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.287671,
+          "coverage": 0.315068,
+          "aurc": 0.044047,
+          "aurc_domain": [
+            0.013699,
+            0.356164
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 362.5463
+        },
+        "natural_phm": {
+          "n_items": 53,
+          "n_verifiable_gt": 53,
+          "accepted_verifiable": 38,
+          "correct_accepted": 38,
+          "wrong_accepted": 0,
+          "selective_risk": 0.0,
+          "operating_point_violated": false,
+          "exact_pass_recall": 0.716981,
+          "coverage": 0.716981,
+          "aurc": 0.000337,
+          "aurc_domain": [
+            0.018868,
+            0.735849
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 497.8538
+        }
+      }
+    },
+    {
+      "budget_k": 1,
+      "variant": "wreg_no_row",
+      "status": "evaluated",
+      "n_items": 300,
+      "n_verifiable_gt": 300,
+      "accepted_verifiable": 123,
+      "correct_accepted": 110,
+      "wrong_accepted": 13,
+      "selective_risk": 0.105691,
+      "operating_point_violated": true,
+      "exact_pass_recall": 0.366667,
+      "coverage": 0.41,
+      "aurc": 0.037369,
+      "aurc_domain": [
+        0.003333,
+        0.466667
+      ],
+      "unreadable_total": 0,
+      "unreadable_false_emission_count": 0,
+      "unreadable_false_emission_rate": "NA",
+      "unverifiable_outputs": 0,
+      "max_n_crops_encoded": 1,
+      "mean_n_crops_encoded": 1.0,
+      "mean_n_recognizer_forwards": 1.0,
+      "mean_ocr_latency_ms": 387.8692,
+      "by_layout": {
+        "one_line": {
+          "n_items": 97,
+          "n_verifiable_gt": 97,
+          "accepted_verifiable": 51,
+          "correct_accepted": 47,
+          "wrong_accepted": 4,
+          "selective_risk": 0.078431,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.484536,
+          "coverage": 0.525773,
+          "aurc": 0.012428,
+          "aurc_domain": [
+            0.010309,
+            0.556701
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 260.3943
+        },
+        "two_line": {
+          "n_items": 203,
+          "n_verifiable_gt": 203,
+          "accepted_verifiable": 72,
+          "correct_accepted": 63,
+          "wrong_accepted": 9,
+          "selective_risk": 0.125,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.310345,
+          "coverage": 0.35468,
+          "aurc": 0.058556,
+          "aurc_domain": [
+            0.004926,
+            0.423645
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 448.7808
+        }
+      },
+      "by_condition": {
+        "natural_car": {
+          "n_items": 174,
+          "n_verifiable_gt": 174,
+          "accepted_verifiable": 63,
+          "correct_accepted": 52,
+          "wrong_accepted": 11,
+          "selective_risk": 0.174603,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.298851,
+          "coverage": 0.362069,
+          "aurc": 0.0718,
+          "aurc_domain": [
+            0.005747,
+            0.431034
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 364.9921
+        },
+        "natural_lowres": {
+          "n_items": 73,
+          "n_verifiable_gt": 73,
+          "accepted_verifiable": 23,
+          "correct_accepted": 21,
+          "wrong_accepted": 2,
+          "selective_risk": 0.086957,
+          "operating_point_violated": true,
+          "exact_pass_recall": 0.287671,
+          "coverage": 0.315068,
+          "aurc": 0.032276,
+          "aurc_domain": [
+            0.013699,
+            0.356164
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 362.5463
+        },
+        "natural_phm": {
+          "n_items": 53,
+          "n_verifiable_gt": 53,
+          "accepted_verifiable": 37,
+          "correct_accepted": 37,
+          "wrong_accepted": 0,
+          "selective_risk": 0.0,
+          "operating_point_violated": false,
+          "exact_pass_recall": 0.698113,
+          "coverage": 0.698113,
+          "aurc": 0.001367,
+          "aurc_domain": [
+            0.018868,
+            0.735849
+          ],
+          "unreadable_total": 0,
+          "unreadable_false_emission_count": 0,
+          "unreadable_false_emission_rate": "NA",
+          "unverifiable_outputs": 0,
+          "max_n_crops_encoded": 1,
+          "mean_n_crops_encoded": 1.0,
+          "mean_n_recognizer_forwards": 1.0,
+          "mean_ocr_latency_ms": 497.8538
+        }
+      }
+    }
+  ],
+  "paired_deltas": [
+    {
+      "budget_k": 1,
+      "compare": "wreg - v1",
+      "delta": -0.01,
+      "ci95": [
+        -0.023411,
+        0.0
+      ],
+      "n_clusters": 294
+    },
+    {
+      "budget_k": 1,
+      "compare": "wreg - global",
+      "delta": 0.013333,
+      "ci95": [
+        0.003279,
+        0.029703
+      ],
+      "n_clusters": 294
+    },
+    {
+      "budget_k": 1,
+      "compare": "wreg - wreg_no_row",
+      "delta": 0.013333,
+      "ci95": [
+        0.003279,
+        0.029703
+      ],
+      "n_clusters": 294
+    }
+  ]
+}

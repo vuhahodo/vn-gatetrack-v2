@@ -1,0 +1,163 @@
+{
+  "schema_version": "wreg_v2_1.0",
+  "cache_hash": "f8ef809e974884d2",
+  "fit_split": "fit",
+  "threshold_split": "calibration",
+  "risk_target": 0.05,
+  "max_budget_k": 5,
+  "status": "ok",
+  "variants": {
+    "wreg": {
+      "status": "ok",
+      "feature_names": [
+        "min_row_agreement",
+        "min_row_support",
+        "row_support_gap",
+        "fusion_margin",
+        "grammar_edits",
+        "row_split_missing_flag",
+        "alignment_ambiguous_flag",
+        "layout_two_line_flag"
+      ],
+      "scaler_mean": [
+        0.7694593037934051,
+        0.451874760653956,
+        0.1151589223813531,
+        0.2744685931547673,
+        0.640625,
+        0.11458333333333333,
+        0.06770833333333333,
+        0.6666666666666666
+      ],
+      "scaler_scale": [
+        0.2114187875754174,
+        0.20592538325839962,
+        0.14866304567496277,
+        0.3939617277272188,
+        1.3466840545236782,
+        0.31851843440459743,
+        0.2512447311498407,
+        0.47140452079103307
+      ],
+      "coef": [
+        1.1317199430953897,
+        0.6292350665672098,
+        0.23218324139061802,
+        1.325665485286082,
+        -0.14120246545419426,
+        0.03365130041262738,
+        -0.21223683815530944,
+        0.5781530405970298
+      ],
+      "intercept": -0.2338417002042322,
+      "threshold": 0.7594825300873115,
+      "calibration_metrics": {
+        "accepted_count": 28,
+        "correct_count": 27,
+        "error_count": 1,
+        "calibration_risk": 0.035714,
+        "calibration_recall": 0.166667
+      }
+    },
+    "global": {
+      "status": "ok",
+      "feature_names": [
+        "global_agreement",
+        "global_support",
+        "fusion_margin",
+        "grammar_edits",
+        "row_split_missing_flag",
+        "alignment_ambiguous_flag",
+        "layout_two_line_flag"
+      ],
+      "scaler_mean": [
+        0.819567278029235,
+        0.49812613333349237,
+        0.2744685931547673,
+        0.640625,
+        0.11458333333333333,
+        0.06770833333333333,
+        0.6666666666666666
+      ],
+      "scaler_scale": [
+        0.18696889887782422,
+        0.1893447464271438,
+        0.3939617277272188,
+        1.3466840545236782,
+        0.31851843440459743,
+        0.2512447311498407,
+        0.47140452079103307
+      ],
+      "coef": [
+        1.3915698622647628,
+        0.5848327181198963,
+        1.3463667751207686,
+        -0.17773879110023955,
+        0.10290289593155852,
+        -0.21074605114690925,
+        0.2504783531081676
+      ],
+      "intercept": -0.37873625777621445,
+      "threshold": 0.7250162257905026,
+      "calibration_metrics": {
+        "accepted_count": 28,
+        "correct_count": 27,
+        "error_count": 1,
+        "calibration_risk": 0.035714,
+        "calibration_recall": 0.166667
+      }
+    },
+    "wreg_no_row": {
+      "status": "ok",
+      "feature_names": [
+        "global_agreement",
+        "global_support",
+        "zero_row_gap",
+        "fusion_margin",
+        "grammar_edits",
+        "row_split_missing_flag",
+        "alignment_ambiguous_flag",
+        "layout_two_line_flag"
+      ],
+      "scaler_mean": [
+        0.819567278029235,
+        0.49812613333349237,
+        0.0,
+        0.2744685931547673,
+        0.640625,
+        0.11458333333333333,
+        0.06770833333333333,
+        0.6666666666666666
+      ],
+      "scaler_scale": [
+        0.18696889887782422,
+        0.1893447464271438,
+        1.0,
+        0.3939617277272188,
+        1.3466840545236782,
+        0.31851843440459743,
+        0.2512447311498407,
+        0.47140452079103307
+      ],
+      "coef": [
+        1.3915698622647728,
+        0.584832718119892,
+        0.0,
+        1.3463667751207646,
+        -0.17773879110023832,
+        0.10290289593157097,
+        -0.21074605114690553,
+        0.2504783531081709
+      ],
+      "intercept": -0.3787362577762266,
+      "threshold": 0.725016225790501,
+      "calibration_metrics": {
+        "accepted_count": 28,
+        "correct_count": 27,
+        "error_count": 1,
+        "calibration_risk": 0.035714,
+        "calibration_recall": 0.166667
+      }
+    }
+  }
+}

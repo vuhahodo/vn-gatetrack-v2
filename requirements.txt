@@ -1,0 +1,14 @@
+ultralytics==8.4.50
+opencv-python
+PyQt5
+numpy
+pandas
+python-dotenv
+PyYAML
+requests
+Pillow
+kaggle
+motmetrics
+# ANPR OCR baseline (Phase 1 MVP) — heavy deps, only needed if anpr.ocr_backend=paddleocr
+paddleocr
+paddlepaddle

@@ -1,0 +1,114 @@
+# FIXTURE CONFIGURATION — NOT A REAL FIELD CAMERA CALIBRATION.
+# Used for deterministic Phase 1 replay/geometry verification and as a schema template
+# for scripts/calibrate_homography.py.
+
+app:
+  name: VN GateTrack (Fixture)
+  save_dir: outputs/events
+  database_path: database/events.db
+
+camera:
+  default_id: cam01
+  default_name: Fixture Gate Cam 01
+  default_source: 0
+
+tracking:
+  model_path: models/vehicle_best.pt
+  tracker: bytetrack.yaml
+  input_size: 640
+  conf: 0.35
+  iou: 0.45
+  device: auto
+  filter_target_classes: true
+  target_classes:
+    - motorbike
+    - car
+    - truck
+    - bus
+  edge_margin_px: 4.0
+  reacquire_gap_s: 1.5
+
+speed_estimator:
+  sigma_accel_mps2: 3.0
+  init_vel_std_mps: 20.0
+  min_valid_obs: 5
+  min_duration_s: 0.5
+  max_gap_s: 1.0
+  mahalanobis_gate: 13.8155
+
+traffic_violation:
+  speed_limit_kmh: 60.0
+  track_history_len: 30
+  heading_window: 8
+  lane_dwell_s: 0.3
+  signal_known: false
+  red_light_active: null
+  gate_line:
+    points:
+      - [200, 360]
+      - [1000, 360]
+    coord_space: pixel
+    hysteresis: 12.0
+    rearm_distance: 30.0
+    positive_direction: in
+    negative_direction: out
+
+lanes:
+  - name: main_gate_lane
+    coord_space: pixel
+    polygon:
+      - [150, 100]
+      - [1100, 100]
+      - [1100, 700]
+      - [150, 700]
+    allowed_classes:
+      - motorbike
+      - car
+      - truck
+      - bus
+    allowed_direction_deg: 90.0
+    direction_tolerance_deg: 75.0
+
+homography:
+  cameras:
+    cam01:
+      calibration_id: fixture-cam01-v1
+      is_fixture: true
+      image_size: [1280, 720]
+      undistort:
+        enabled: false
+      # Simple metric fixture: 20 px = 1 m (origin at (200, 100))
+      src_points:
+        - [200, 100]
+        - [1000, 100]
+        - [1000, 600]
+        - [200, 600]
+        - [600, 200]
+        - [600, 500]
+      dst_points_meters:
+        - [0.0, 0.0]
+        - [40.0, 0.0]
+        - [40.0, 25.0]
+        - [0.0, 25.0]
+        - [20.0, 5.0]
+        - [20.0, 20.0]
+      check_src_points:
+        - [400, 300]
+        - [800, 400]
+      check_dst_points_meters:
+        - [10.0, 10.0]
+        - [30.0, 15.0]
+      valid_polygon_px:
+        - [150, 80]
+        - [1100, 80]
+        - [1100, 680]
+        - [150, 680]
+      pixel_sigma_px: 2.5
+      cal_noise_m2: 0.04
+
+telegram:
+  enabled: false
+
+database:
+  type: sqlite
+  path: database/events.db

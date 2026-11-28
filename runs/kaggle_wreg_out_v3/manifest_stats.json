@@ -1,0 +1,27 @@
+{
+  "phm_total": 1500,
+  "topkek_total": 6636,
+  "burst_manifest": "/kaggle/working/manifests/burst_manifest.jsonl",
+  "burst_count": 750,
+  "burst_splits": {
+    "fit": 323,
+    "calibration": 179,
+    "test": 248
+  },
+  "burst_layouts": {
+    "one_line": 225,
+    "two_line": 525
+  },
+  "natural_manifest": "/kaggle/working/manifests/natural_manifest.jsonl",
+  "natural_count": 1000,
+  "natural_splits": {
+    "fit": 463,
+    "calibration": 237,
+    "test": 300
+  },
+  "natural_conditions": {
+    "natural_car": 566,
+    "natural_lowres": 257,
+    "natural_phm": 177
+  }
+}

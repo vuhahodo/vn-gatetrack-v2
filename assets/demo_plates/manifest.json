@@ -1,0 +1,456 @@
+[
+  {
+    "source_id": "nat_phm_rec_gt_test_00039",
+    "gt_text": "29H93430",
+    "layout": "two_line",
+    "image_path": "assets/demo_plates/29H93430_20241221_161113.jpg",
+    "wreg_prob": 0.958,
+    "wreg_threshold": 0.7967,
+    "fusion_margin": 1.0,
+    "candidate_text": "29H93430",
+    "v1_plate_text": "29H93430",
+    "observations": [
+      {
+        "frame_idx": 0,
+        "bin_idx": 0,
+        "raw_text": "29H934.30",
+        "ocr_conf": 0.9869377613067627,
+        "quality_score": 0.722697910010077,
+        "row_quality": [
+          0.7508900362657861,
+          0.6976546076937424
+        ],
+        "layout": "two_line",
+        "split_reliable": true,
+        "ocr_calls": 1,
+        "latency_ms": 548.355
+      }
+    ],
+    "diagnostics": {
+      "E_rows": [
+        1.0,
+        1.0
+      ],
+      "S_rows": [
+        0.75089,
+        0.69765
+      ],
+      "E_global": 1.0,
+      "S_global": 0.7227,
+      "min_E": 1.0,
+      "min_S": 0.69765,
+      "gap_S": 0.05324,
+      "row_split_missing": false,
+      "alignment_ambiguous": false,
+      "layout": "two_line"
+    }
+  },
+  {
+    "source_id": "nat_phm_rec_gt_test_00083",
+    "gt_text": "50E13499",
+    "layout": "two_line",
+    "image_path": "assets/demo_plates/50E13499_20241221_170744.jpg",
+    "wreg_prob": 0.9567,
+    "wreg_threshold": 0.7967,
+    "fusion_margin": 1.0,
+    "candidate_text": "50E13499",
+    "v1_plate_text": "50E13499",
+    "observations": [
+      {
+        "frame_idx": 0,
+        "bin_idx": 0,
+        "raw_text": "50E134.99",
+        "ocr_conf": 0.9109377562999725,
+        "quality_score": 0.7015806569661106,
+        "row_quality": [
+          0.7138765100976081,
+          0.7213529152299762
+        ],
+        "layout": "two_line",
+        "split_reliable": true,
+        "ocr_calls": 1,
+        "latency_ms": 574.773
+      }
+    ],
+    "diagnostics": {
+      "E_rows": [
+        1.0,
+        1.0
+      ],
+      "S_rows": [
+        0.71388,
+        0.72135
+      ],
+      "E_global": 1.0,
+      "S_global": 0.70158,
+      "min_E": 1.0,
+      "min_S": 0.71388,
+      "gap_S": 0.00748,
+      "row_split_missing": false,
+      "alignment_ambiguous": false,
+      "layout": "two_line"
+    }
+  },
+  {
+    "source_id": "nat_phm_rec_gt_test_00093",
+    "gt_text": "93H110122",
+    "layout": "two_line",
+    "image_path": "assets/demo_plates/93H110122_20241221_153356.jpg",
+    "wreg_prob": 0.8947,
+    "wreg_threshold": 0.7967,
+    "fusion_margin": 0.1111,
+    "candidate_text": "93H110122",
+    "v1_plate_text": "93H110122",
+    "observations": [
+      {
+        "frame_idx": 0,
+        "bin_idx": 0,
+        "raw_text": "93-H1101.22)",
+        "ocr_conf": 0.9414995014667511,
+        "quality_score": 0.6610732252426927,
+        "row_quality": [
+          0.6401689693604127,
+          0.6843358064196892
+        ],
+        "layout": "two_line",
+        "split_reliable": true,
+        "ocr_calls": 1,
+        "latency_ms": 534.634
+      }
+    ],
+    "diagnostics": {
+      "E_rows": [
+        1.0,
+        1.0
+      ],
+      "S_rows": [
+        0.64017,
+        0.68434
+      ],
+      "E_global": 1.0,
+      "S_global": 0.66107,
+      "min_E": 1.0,
+      "min_S": 0.64017,
+      "gap_S": 0.04417,
+      "row_split_missing": false,
+      "alignment_ambiguous": false,
+      "layout": "two_line"
+    }
+  },
+  {
+    "source_id": "nat_phm_rec_gt_test_00153",
+    "gt_text": "60F137110",
+    "layout": "two_line",
+    "image_path": "assets/demo_plates/60F137110_20241221_163639.jpg",
+    "wreg_prob": 0.9012,
+    "wreg_threshold": 0.7967,
+    "fusion_margin": 0.1111,
+    "candidate_text": "60F137110",
+    "v1_plate_text": "60F137110",
+    "observations": [
+      {
+        "frame_idx": 0,
+        "bin_idx": 0,
+        "raw_text": "60-F1371.10",
+        "ocr_conf": 0.9828830659389496,
+        "quality_score": 0.689374001641812,
+        "row_quality": [
+          0.7295000600621872,
+          0.6770757874697749
+        ],
+        "layout": "two_line",
+        "split_reliable": true,
+        "ocr_calls": 1,
+        "latency_ms": 560.747
+      }
+    ],
+    "diagnostics": {
+      "E_rows": [
+        1.0,
+        1.0
+      ],
+      "S_rows": [
+        0.7295,
+        0.67708
+      ],
+      "E_global": 1.0,
+      "S_global": 0.68937,
+      "min_E": 1.0,
+      "min_S": 0.67708,
+      "gap_S": 0.05242,
+      "row_split_missing": false,
+      "alignment_ambiguous": false,
+      "layout": "two_line"
+    }
+  },
+  {
+    "source_id": "nat_phm_rec_gt_test_00195",
+    "gt_text": "51G91881",
+    "layout": "one_line",
+    "image_path": "assets/demo_plates/51G91881_20241221_164628.jpg",
+    "wreg_prob": 0.98,
+    "wreg_threshold": 0.7967,
+    "fusion_margin": 1.0,
+    "candidate_text": "51G91881",
+    "v1_plate_text": "51G91881",
+    "observations": [
+      {
+        "frame_idx": 0,
+        "bin_idx": 0,
+        "raw_text": "51G-918.81",
+        "ocr_conf": 0.9508196115493774,
+        "quality_score": 0.6534995405262867,
+        "row_quality": [
+          0.6587956890608884
+        ],
+        "layout": "one_line",
+        "split_reliable": true,
+        "ocr_calls": 1,
+        "latency_ms": 295.433
+      }
+    ],
+    "diagnostics": {
+      "E_rows": [
+        1.0
+      ],
+      "S_rows": [
+        0.6588
+      ],
+      "E_global": 1.0,
+      "S_global": 0.6535,
+      "min_E": 1.0,
+      "min_S": 0.6588,
+      "gap_S": 0.0,
+      "row_split_missing": false,
+      "alignment_ambiguous": false,
+      "layout": "one_line"
+    }
+  },
+  {
+    "source_id": "nat_phm_rec_gt_test_00212",
+    "gt_text": "77K128054",
+    "layout": "two_line",
+    "image_path": "assets/demo_plates/77K128054_20241221_163754.jpg",
+    "wreg_prob": 0.915,
+    "wreg_threshold": 0.7967,
+    "fusion_margin": 0.1111,
+    "candidate_text": "77K128054",
+    "v1_plate_text": "77K128054",
+    "observations": [
+      {
+        "frame_idx": 0,
+        "bin_idx": 0,
+        "raw_text": "77-K1280.54",
+        "ocr_conf": 0.9482181668281555,
+        "quality_score": 0.6882158814877684,
+        "row_quality": [
+          0.7076090651405498,
+          0.6943633690089277
+        ],
+        "layout": "two_line",
+        "split_reliable": true,
+        "ocr_calls": 1,
+        "latency_ms": 576.691
+      }
+    ],
+    "diagnostics": {
+      "E_rows": [
+        1.0,
+        1.0
+      ],
+      "S_rows": [
+        0.70761,
+        0.69436
+      ],
+      "E_global": 1.0,
+      "S_global": 0.68822,
+      "min_E": 1.0,
+      "min_S": 0.69436,
+      "gap_S": 0.01325,
+      "row_split_missing": false,
+      "alignment_ambiguous": false,
+      "layout": "two_line"
+    }
+  },
+  {
+    "source_id": "nat_phm_rec_gt_test_00218",
+    "gt_text": "59XB01738",
+    "layout": "two_line",
+    "image_path": "assets/demo_plates/59XB01738_20241221_162334.jpg",
+    "wreg_prob": 0.9139,
+    "wreg_threshold": 0.7967,
+    "fusion_margin": 0.1111,
+    "candidate_text": "59XB01738",
+    "v1_plate_text": "59XB01738",
+    "observations": [
+      {
+        "frame_idx": 0,
+        "bin_idx": 0,
+        "raw_text": "59-XB017.38",
+        "ocr_conf": 0.932097464799881,
+        "quality_score": 0.6814025904198424,
+        "row_quality": [
+          0.6875189373870678,
+          0.6948030911582328
+        ],
+        "layout": "two_line",
+        "split_reliable": true,
+        "ocr_calls": 1,
+        "latency_ms": 523.118
+      }
+    ],
+    "diagnostics": {
+      "E_rows": [
+        1.0,
+        1.0
+      ],
+      "S_rows": [
+        0.68752,
+        0.6948
+      ],
+      "E_global": 1.0,
+      "S_global": 0.6814,
+      "min_E": 1.0,
+      "min_S": 0.68752,
+      "gap_S": 0.00728,
+      "row_split_missing": false,
+      "alignment_ambiguous": false,
+      "layout": "two_line"
+    }
+  },
+  {
+    "source_id": "nat_phm_rec_gt_test_00281",
+    "gt_text": "51B25202",
+    "layout": "two_line",
+    "image_path": "assets/demo_plates/51B25202_20241221_083359.jpg",
+    "wreg_prob": 0.9431,
+    "wreg_threshold": 0.7967,
+    "fusion_margin": 1.0,
+    "candidate_text": "51B25202",
+    "v1_plate_text": "51B25202",
+    "observations": [
+      {
+        "frame_idx": 0,
+        "bin_idx": 0,
+        "raw_text": "51B252.02",
+        "ocr_conf": 0.9733134508132935,
+        "quality_score": 0.6556994378546592,
+        "row_quality": [
+          0.5629426884988643,
+          0.6615859767390001
+        ],
+        "layout": "two_line",
+        "split_reliable": true,
+        "ocr_calls": 1,
+        "latency_ms": 535.64
+      }
+    ],
+    "diagnostics": {
+      "E_rows": [
+        1.0,
+        1.0
+      ],
+      "S_rows": [
+        0.56294,
+        0.66159
+      ],
+      "E_global": 1.0,
+      "S_global": 0.6557,
+      "min_E": 1.0,
+      "min_S": 0.56294,
+      "gap_S": 0.09864,
+      "row_split_missing": false,
+      "alignment_ambiguous": false,
+      "layout": "two_line"
+    }
+  },
+  {
+    "source_id": "nat_phm_rec_gt_test_00289",
+    "gt_text": "59X342725",
+    "layout": "two_line",
+    "image_path": "assets/demo_plates/59X342725_20241221_095717.jpg",
+    "wreg_prob": 0.9647,
+    "wreg_threshold": 0.7967,
+    "fusion_margin": 1.0,
+    "candidate_text": "59X342725",
+    "v1_plate_text": "59X342725",
+    "observations": [
+      {
+        "frame_idx": 0,
+        "bin_idx": 0,
+        "raw_text": "59-X3427.25",
+        "ocr_conf": 0.9635900557041168,
+        "quality_score": 0.6688948855699384,
+        "row_quality": [
+          0.6922321816755737,
+          0.6531553338858858
+        ],
+        "layout": "two_line",
+        "split_reliable": true,
+        "ocr_calls": 1,
+        "latency_ms": 520.06
+      }
+    ],
+    "diagnostics": {
+      "E_rows": [
+        1.0,
+        1.0
+      ],
+      "S_rows": [
+        0.69223,
+        0.65316
+      ],
+      "E_global": 1.0,
+      "S_global": 0.66889,
+      "min_E": 1.0,
+      "min_S": 0.65316,
+      "gap_S": 0.03908,
+      "row_split_missing": false,
+      "alignment_ambiguous": false,
+      "layout": "two_line"
+    }
+  },
+  {
+    "source_id": "nat_phm_rec_gt_train_01191",
+    "gt_text": "76H03797",
+    "layout": "one_line",
+    "image_path": "assets/demo_plates/76H03797_20241221_083822.jpg",
+    "wreg_prob": 0.9825,
+    "wreg_threshold": 0.7967,
+    "fusion_margin": 1.0,
+    "candidate_text": "76H03797",
+    "v1_plate_text": "76H03797",
+    "observations": [
+      {
+        "frame_idx": 0,
+        "bin_idx": 0,
+        "raw_text": "76H-037.97",
+        "ocr_conf": 0.9902148246765137,
+        "quality_score": 0.6855661002569218,
+        "row_quality": [
+          0.6918596801888945
+        ],
+        "layout": "one_line",
+        "split_reliable": true,
+        "ocr_calls": 1,
+        "latency_ms": 322.823
+      }
+    ],
+    "diagnostics": {
+      "E_rows": [
+        1.0
+      ],
+      "S_rows": [
+        0.69186
+      ],
+      "E_global": 1.0,
+      "S_global": 0.68557,
+      "min_E": 1.0,
+      "min_S": 0.69186,
+      "gap_S": 0.0,
+      "row_split_missing": false,
+      "alignment_ambiguous": false,
+      "layout": "one_line"
+    }
+  }
+]
